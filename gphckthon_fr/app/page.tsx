@@ -1,19 +1,15 @@
-import { NavbarHori, NavbarVertical } from "../components/index";
+import Link from "next/dist/client/link";
 
 export default function Home() {
     return (
-        <div className="font-sans min-h-screen">
-            <div className="flex">
-                <NavbarVertical />
-                <div className="flex-1 flex flex-col p-[16px]">
-                    <NavbarHori />
-                    <main className="flex flex-col gap-[32px] p-4 flex-1">
-                        {/* Your main content goes here */}
-                    </main>
-                    <footer className="flex gap-[24px] flex-wrap items-center justify-center p-4">
-                        {/* Footer content */}
-                    </footer>
-                </div>
+        <div className="font-sans h-screen flex justify-center items-center">
+            <div className="flex justify-center align-center h-[50%] items-center flex-col gap-3">
+                <h1 className="text-4xl font-bold w-[50%] text-center">Welcome to the Attendance System</h1>
+                <Link href="/sho">
+                    <button className="mt-4 px-4 py-2 bg-blue-400 text-white rounded-md hover:bg-blue-500">
+                        Get Started
+                    </button>
+                </Link>
             </div>
         </div>
     );
