@@ -8,3 +8,4 @@ export default function OndutyLayout({ children }: { children: React.ReactNode }
         </DashboardLayout>
     );
 }
+

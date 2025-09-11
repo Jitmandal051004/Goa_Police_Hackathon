@@ -1,6 +1,6 @@
 export const dashboardShoItems = ["Dashboard", "Analytics", "Jobs", "Settings"];
 
-export const dashboardUserItems = ["Jobs", "Settings"];
+export const dashboardUserItems = ["Jobs", "Re-Registraion"];
 
 export const dashboardAdminItems = ["User Management", "System Settings", "Reports"];
 
