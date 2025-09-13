@@ -4,13 +4,23 @@ export const dashboardUserItems = ["Jobs", "Re-Registraion"];
 
 export const dashboardAdminItems = ["User Management", "System Settings", "Reports"];
 
-type JobRecord = {
+export type JobRecord = {
     id: string
     jobid: string
     location: string
     checkin: string
     checkout: string
     attendance: boolean
+}
+
+export type JobRecord2 = {
+    id: string
+    jobid: string
+    location: string
+    checkin: string
+    checkout: string
+    attendance_checkin_stat: boolean
+    attendance_checkout_stat: boolean
 }
 
 export const jobRecords: JobRecord[] = [

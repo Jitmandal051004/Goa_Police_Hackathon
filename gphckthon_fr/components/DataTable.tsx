@@ -14,10 +14,7 @@ import {
     VisibilityState,
 } from "@tanstack/react-table"
 import { 
-    ArrowUpDown, 
-    Copy, 
-    MapPin, 
-    Home, 
+    ArrowUpDown,
     Check, 
     X, 
     LogIn, 
@@ -36,14 +33,7 @@ import {
 } from "@/components/ui/table"
 
 // Define the shape of the data
-export type JobRecord = {
-    id: string
-    jobid: string
-    location: string
-    checkin: string
-    checkout: string
-    attendance: boolean 
-}
+import { JobRecord } from "../lib/constant"
 
 // Helper function to format date/time
 const formatDateTime = (dateString: string) => {
