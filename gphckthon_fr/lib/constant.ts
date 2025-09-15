@@ -23,125 +23,105 @@ export type JobRecord2 = {
     attendance_checkout_stat: boolean
 }
 
-export const jobRecords: JobRecord[] = [
+export const jobRecords: JobRecord2[] = [
+    // Ongoing job (between check-in and check-out)
     {
-        id: "728ed52f",
+        id: "1",
         jobid: "JOB001",
-        location: "Downtown Office",
-        checkin: "2024-09-10T09:00:00Z",
-        checkout: "2024-09-10T17:30:00Z",
-        attendance: true,
+        location: "Main Office",
+        checkin: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(), // 2 hours ago
+        checkout: new Date(Date.now() + 6 * 60 * 60 * 1000).toISOString(), // 6 hours from now
+        attendance_checkin_stat: true,
+        attendance_checkout_stat: false,
     },
+    // Upcoming job (future check-in)
     {
-        id: "489e1d42",
+        id: "2", 
         jobid: "JOB002",
-        location: "Warehouse District",
-        checkin: "2024-09-09T08:30:00Z",
-        checkout: "2024-09-09T16:45:00Z",
-        attendance: true,
+        location: "Remote Site A",
+        checkin: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString(), // 2 hours from now
+        checkout: new Date(Date.now() + 10 * 60 * 60 * 1000).toISOString(), // 10 hours from now
+        attendance_checkin_stat: false,
+        attendance_checkout_stat: false,
     },
+    // Completed job (past check-out)
     {
-        id: "a1b2c3d4",
-        jobid: "JOB003",
-        location: "Remote",
-        checkin: "",
-        checkout: "",
-        attendance: false,
+        id: "3",
+        jobid: "JOB003", 
+        location: "Warehouse B",
+        checkin: new Date(Date.now() - 10 * 60 * 60 * 1000).toISOString(), // 10 hours ago
+        checkout: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(), // 2 hours ago
+        attendance_checkin_stat: true,
+        attendance_checkout_stat: true,
     },
+    // More ongoing job
     {
-        id: "e5f6g7h8",
-        jobid: "JOB001",
-        location: "Downtown Office",
-        checkin: "2024-09-08T09:15:00Z",
-        checkout: "2024-09-08T17:00:00Z",
-        attendance: true,
-    },
-    {
-        id: "i9j0k1l2",
+        id: "4",
         jobid: "JOB004",
-        location: "Client Site A",
-        checkin: "2024-09-07T07:45:00Z",
-        checkout: "2024-09-07T15:30:00Z",
-        attendance: true,
+        location: "Downtown Office", 
+        checkin: new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString(), // 1 hour ago
+        checkout: new Date(Date.now() + 7 * 60 * 60 * 1000).toISOString(), // 7 hours from now
+        attendance_checkin_stat: true,
+        attendance_checkout_stat: false,
     },
+    // More upcoming job
     {
-        id: "m3n4o5p6",
-        jobid: "JOB002",
-        location: "Warehouse District",
-        checkin: "",
-        checkout: "",
-        attendance: false,
-    },
-    {
-        id: "q7r8s9t0",
+        id: "5",
         jobid: "JOB005",
-        location: "Branch Office",
-        checkin: "2024-09-06T09:30:00Z",
-        checkout: "2024-09-06T18:15:00Z",
-        attendance: true,
+        location: "Client Site C",
+        checkin: new Date(Date.now() + 4 * 60 * 60 * 1000).toISOString(), // 4 hours from now
+        checkout: new Date(Date.now() + 12 * 60 * 60 * 1000).toISOString(), // 12 hours from now
+        attendance_checkin_stat: false,
+        attendance_checkout_stat: false,
     },
+    // Completed job (yesterday)
     {
-        id: "u1v2w3x4",
-        jobid: "JOB003",
-        location: "Remote",
-        checkin: "2024-09-05T11:00:00Z",
-        checkout: "2024-09-05T19:30:00Z",
-        attendance: true,
-    },
-    {
-        id: "y5z6a7b8",
+        id: "6",
         jobid: "JOB006",
         location: "Construction Site",
-        checkin: "2024-09-04T06:00:00Z",
-        checkout: "2024-09-04T14:00:00Z",
-        attendance: true,
+        checkin: new Date(Date.now() - 30 * 60 * 60 * 1000).toISOString(), // 30 hours ago
+        checkout: new Date(Date.now() - 22 * 60 * 60 * 1000).toISOString(), // 22 hours ago
+        attendance_checkin_stat: true,
+        attendance_checkout_stat: true,
     },
+    // Ongoing job (started 30 min ago, ends in 8 hours)
     {
-        id: "c9d0e1f2",
-        jobid: "JOB004",
-        location: "Client Site A",
-        checkin: "2024-09-03T08:00:00Z",
-        checkout: "",
-        attendance: false,
-    },
-    {
-        id: "g3h4i5j6",
+        id: "7",
         jobid: "JOB007",
         location: "Medical Center",
-        checkin: "2024-09-02T12:00:00Z",
-        checkout: "2024-09-02T20:00:00Z",
-        attendance: true,
+        checkin: new Date(Date.now() - 0.5 * 60 * 60 * 1000).toISOString(), // 30 min ago
+        checkout: new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString(), // 8 hours from now
+        attendance_checkin_stat: true,
+        attendance_checkout_stat: false,
     },
+    // Upcoming job (starts in 1 day)
     {
-        id: "k7l8m9n0",
-        jobid: "JOB001",
-        location: "Downtown Office",
-        checkin: "2024-09-01T09:45:00Z",
-        checkout: "2024-09-01T17:45:00Z",
-        attendance: true,
-    },
-    {
-        id: "o1p2q3r4",
+        id: "8",
         jobid: "JOB008",
         location: "Retail Store",
-        checkin: "2024-08-31T10:00:00Z",
-        checkout: "2024-08-31T18:00:00Z",
-        attendance: true,
+        checkin: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(), // 1 day from now
+        checkout: new Date(Date.now() + 32 * 60 * 60 * 1000).toISOString(), // 1 day + 8 hours from now
+        attendance_checkin_stat: false,
+        attendance_checkout_stat: false,
     },
+    // Completed job (earlier today)
     {
-        id: "s5t6u7v8",
-        jobid: "JOB002",
-        location: "Warehouse District",
-        checkin: "",
-        checkout: "",
-        attendance: false,
-    },
-    {
-        id: "w9x0y1z2",
+        id: "9",
         jobid: "JOB009",
         location: "Conference Center",
-        checkin: "2024-08-30T08:00:00Z",
-        checkout: "2024-08-30T16:30:00Z",
-        attendance: true,
-    }
-]
+        checkin: new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString(), // 12 hours ago
+        checkout: new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString(), // 4 hours ago
+        attendance_checkin_stat: true,
+        attendance_checkout_stat: true,
+    },
+    // Ongoing job (started 10 min ago, ends in 2 hours)
+    {
+        id: "10",
+        jobid: "JOB010",
+        location: "Airport",
+        checkin: new Date(Date.now() - 10 * 60 * 1000).toISOString(), // 10 min ago
+        checkout: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString(), // 2 hours from now
+        attendance_checkin_stat: true,
+        attendance_checkout_stat: false,
+    },
+];

@@ -33,8 +33,10 @@ export const NavbarVertical = ({ dashboardItems, isOpen, onClose }: NavbarVertic
                     flex flex-col items-center justify-start gap-[30px] p-5 
                     bg-[#1a1a1a] border-r border-[#2a2a2a] 
                     transition-transform duration-300 ease-in-out z-50
+                    overflow-y-auto
                     ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
                 `}
+                style={{ top: 0, left: 0 }}
             >
                 {/* Mobile Close Button */}
                 <button

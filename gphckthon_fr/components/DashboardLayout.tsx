@@ -30,12 +30,14 @@ const DashboardLayoutContent = ({ children, dashboardItems }: DashboardLayoutPro
     return (
         <div className="font-sans min-h-screen">
             <div className="flex">
-                <NavbarVertical 
-                    dashboardItems={dashboardItems} 
-                    isOpen={isMobileMenuOpen}
-                    onClose={closeMobileMenu}
-                />
-                <div className="flex-1 lg:ml-0">
+                <div className="lg:w-[260px] lg:sticky lg:top-0 h-screen">
+                    <NavbarVertical 
+                        dashboardItems={dashboardItems} 
+                        isOpen={isMobileMenuOpen}
+                        onClose={closeMobileMenu}
+                    />
+                </div>
+                <div className="flex-1 lg:ml-0 w-screen">
                     {children}
                 </div>
             </div>

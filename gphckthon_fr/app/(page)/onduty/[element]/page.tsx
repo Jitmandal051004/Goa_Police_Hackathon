@@ -48,11 +48,8 @@
 //     }
 // }
 
-// Updated imports in your page component
-import { ResponsiveDataView, NavbarHori } from "@/components/index";
-// OR if you prefer the CSS-only approach:
-// import { ResponsiveDataViewCSS as ResponsiveDataView, NavbarHori } from "@/components/index";
-import { dashboardUserItems, jobRecords } from "@/lib/constant";
+import { CleanResponsiveDataView, NavbarHori } from "@/components/index";
+import { dashboardUserItems, jobRecords, JobRecord2 } from "@/lib/constant";
 import { redirect } from "next/navigation";
 
 interface PageProps {
@@ -73,8 +70,8 @@ export default async function OndutyElement({ params }: PageProps) {
                         <NavbarHori content={element} />
                         <main className="flex flex-col gap-[32px] p-4 flex-1">
                             <div className="">
-                                {/* Replace DataTable with ResponsiveDataView */}
-                                <ResponsiveDataView data={jobRecords} />
+                                {/* Clean implementation - no inline summaries */}
+                                <CleanResponsiveDataView data={jobRecords as JobRecord2[]} />
                             </div>
                         </main>
                     </div>
