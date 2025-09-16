@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Briefcase, UserPlus, LogOut, X } from 'lucide-react';
 import React from 'react';
+import { useRouter } from "next/navigation";
 
 interface NavbarVerticalProps {
     dashboardItems: string[];
@@ -14,6 +15,34 @@ export const NavbarVertical = ({ dashboardItems, isOpen, onClose }: NavbarVertic
     const pathname = usePathname();
     const activeLink = pathname.split('/').pop() || '';
     const [showModal, setShowModal] = React.useState(false);
+    const router = useRouter();
+
+    const handleLogout = () => {
+        fetch("/api/external/logout/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "DID": localStorage.getItem("DID") || "-1",
+                "Email": localStorage.getItem("Email") || "-1",
+            },
+        })
+        .then(res => {
+            if (!res.ok) alert(`Logout failed: ${res.status}`);
+            return res.json();
+        })
+        .then(data => {
+            console.log("Logout successful:", data);
+            // Clear local storage or any client-side session data
+            localStorage.removeItem("DID");
+            // Redirect to login page or homepage
+            router.push("/login");
+        })
+        .catch(err => {
+            console.error("Error during logout:", err);
+            alert("Logout failed. Please try again.");
+        });
+        setShowModal(false);
+    };
 
     return (
         <>
@@ -83,7 +112,7 @@ export const NavbarVertical = ({ dashboardItems, isOpen, onClose }: NavbarVertic
                 
                 {/* Logout Button */}
                 <button
-                    className="absolute bottom-0 left-0 w-full flex items-center gap-2 px-6 py-3 bg-[#1a1a1a] text-gray-300 font-semibold border-t border-[#2a2a2a] transition-all duration-200 hover:bg-red-700 hover:text-white focus:outline-none"
+                    className="absolute bottom-0 left-0 w-full flex items-center gap-2 px-6 py-3 bg-[#1a1a1a] text-gray-300 font-semibold border-t border-[#2a2a2a] transition-all duration-200 hover:bg-red-700 hover:text-white focus:outline-none hover:cursor-pointer"
                     onClick={() => setShowModal(true)}
                 >
                     <LogOut className="h-5 w-5" />
@@ -99,14 +128,14 @@ export const NavbarVertical = ({ dashboardItems, isOpen, onClose }: NavbarVertic
                             <div className="text-gray-400 mb-6 text-center">Are you sure you want to log out?</div>
                             <div className="flex gap-4 w-full">
                                 <button
-                                    className="flex-1 py-2 rounded-md bg-gray-700 text-gray-200 hover:bg-gray-600 transition"
+                                    className="flex-1 py-2 rounded-md bg-gray-700 text-gray-200 hover:bg-gray-600 transition hover:cursor-pointer"
                                     onClick={() => setShowModal(false)}
                                 >
                                     Cancel
                                 </button>
                                 <button
-                                    className="flex-1 py-2 rounded-md bg-red-600 text-white hover:bg-red-700 transition"
-                                    onClick={() => {/* handle actual logout here */ setShowModal(false); }}
+                                    className="flex-1 py-2 rounded-md bg-red-600 text-white hover:bg-red-700 transition hover:cursor-pointer"
+                                    onClick={handleLogout}
                                 >
                                     Log out
                                 </button>

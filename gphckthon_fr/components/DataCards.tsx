@@ -30,6 +30,7 @@ import { Badge } from "@/components/ui/badge"
 
 // Use the same JobRecord type
 import { JobRecord } from "../lib/constant"
+import Link from "next/link"
 
 // Helper function to format date/time
 const formatDateTime = (dateString: string) => {
@@ -95,10 +96,13 @@ const JobCard: React.FC<JobCardProps> = ({ record, onCheckIn, onCheckOut }) => {
                 <div className="grid grid-cols-2 gap-4 mb-4">
                     {/* Check-in */}
                     <div className="space-y-1">
-                        <div className="flex items-center gap-1 text-xs text-slate-400 uppercase tracking-wider">
-                            <LogIn className="h-3 w-3" />
-                            Check-in
-                        </div>
+                        <Link href="/onduty/attendance">
+                            <div
+                                className="flex items-center gap-1 text-xs text-slate-400 hover:cursor-pointer uppercase tracking-wider">
+                                <LogIn className="h-3 w-3"/>
+                                Check-in
+                            </div>
+                        </Link>
                         {checkinFormatted !== "-" ? (
                             <div className="space-y-0.5">
                                 <div className="text-sm font-medium text-slate-300">

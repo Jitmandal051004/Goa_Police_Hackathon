@@ -8,7 +8,7 @@ import { DataCards } from "./DataCards";
 import { CleanResponsiveDataView } from "./ResponsiveDataView";
 import { CleanGroupedDataTable } from "./GroupedDataTable";
 import { CleanGroupedDataCards } from "./GroupedDataCards";
-
+// import { PageContent } from "./PageContent";
 export * from "./timeGroupedSorting";
 
 export { 
@@ -23,5 +23,6 @@ export {
     DataCards,
     CleanResponsiveDataView,
     CleanGroupedDataTable,
-    CleanGroupedDataCards
+    CleanGroupedDataCards,
+    // PageContent
 };

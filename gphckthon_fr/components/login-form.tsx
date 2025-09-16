@@ -4,6 +4,7 @@ import { GalleryVerticalEnd } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useGoogleLogin, TokenResponse } from "@react-oauth/google";
+import { useRouter } from "next/navigation";
 
 export function LoginForm({
     className,
@@ -11,10 +12,10 @@ export function LoginForm({
     }: React.ComponentProps<"div">) {
 
     const [loading, setLoading] = useState(false);
+    const router = useRouter();
 
     const login = useGoogleLogin({
         flow: "implicit", // explicitly request token-based flow
-        ux_mode: "redirect",
         scope: "openid email profile",
         onSuccess: async (tokenResponse: TokenResponse) => {
             try {
@@ -27,8 +28,41 @@ export function LoginForm({
                 if (!res.ok) throw new Error(`Profile fetch failed: ${res.status}`);
                 const profile = await res.json();
                 console.log("Google profile:", profile);
-                // TODO: send tokenResponse.access_token (or id_token if needed)
-                // to your backend for verification/session creation.
+                
+                const DID = localStorage.getItem("DID");
+                console.log("DID from localStorage:", DID);
+
+                const resBackend = await fetch("/api/external/login", {
+                    method: "POST",
+                    headers: { 
+                        "Content-Type": "application/json",
+                        "header-key": tokenResponse.access_token,
+                        "email": profile.email,
+                        "DID": DID ? DID : "-1",
+                    },
+                    body: JSON.stringify({ email: profile.email, name: profile.name, googleId: profile.sub }),
+                });
+                if (!resBackend.ok) alert("Backend login failed");
+                const data = await resBackend.json();
+                console.log("Backend login response:", data);
+
+                localStorage.setItem("Email", profile.email);
+                localStorage.setItem("DID", data.DID);
+                if (data.role == "on_duty_staff"){
+                    console.log("Redirecting to /onduty/jobs");
+                    router.push("/onduty/jobs");
+                }
+                else if (data.role == "sho"){
+                    router.push("/shop/");
+                }
+                else if (data.role == "admin"){
+                    router.push("/admin/");
+                }
+                else {
+                    alert("You are not registered in the system.");
+                    return;
+                }
+
             } catch (e) {
                 console.error(e);
             } finally {

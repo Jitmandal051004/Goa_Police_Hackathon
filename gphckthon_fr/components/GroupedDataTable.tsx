@@ -41,6 +41,8 @@ import {
     timeStatusConfig 
 } from "./timeGroupedSorting"
 import { JobRecord2 } from "@/lib/constant"
+import Link from "next/link"
+import { Router } from "next/router"
 
 // Enhanced type with time status
 type EnhancedJobRecord = JobRecord2 & {
@@ -108,7 +110,18 @@ export const cleanGroupedColumns: ColumnDef<EnhancedJobRecord>[] = [
                 </Button> 
             ) 
         }, 
-        cell: ({ row }) => <div>{row.getValue("location")}</div>,
+        cell: ({ row }) => {
+            const location = row.getValue("location") as string
+            const locationLink = row.original.location_link as string
+            console.log("Location link:", locationLink); // Debug log
+            return locationLink ? (
+                <Link href={locationLink} className="text-blue-400 underline hover:text-blue-300 capitalize " target="_blank" rel="noopener noreferrer">
+                    {location}
+                </Link>
+            ) : (
+            <span>{location}</span>
+            )
+        },
         sortingFn: timeGroupedSortingFn,
     },
     {
@@ -250,14 +263,16 @@ export const cleanGroupedColumns: ColumnDef<EnhancedJobRecord>[] = [
             return (
                 <div className="flex gap-2">
                     {!checkinStatus ? (
-                        <Button
-                            size="sm"
-                            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 h-8 rounded-md transition-all duration-200"
-                            onClick={() => console.log("Check-in clicked for", record.jobid)}
-                        >
-                            <LogIn className="h-3 w-3 mr-1" />
-                            Check-in
-                        </Button>
+                        <Link href={`/onduty/attendance?jobid=${record.jobid}`}>
+                            <Button
+                                size="sm"
+                                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 h-8 rounded-md transition-all duration-200"
+                                onClick={() => console.log("Check-in clicked for", record.jobid)}
+                            >
+                                <LogIn className="h-3 w-3 mr-1" />
+                                Check-in
+                            </Button>
+                        </Link>
                     ) : !checkoutStatus ? (
                         <Button
                             size="sm"

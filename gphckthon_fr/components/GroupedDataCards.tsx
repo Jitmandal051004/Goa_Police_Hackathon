@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Search, MapPin, Clock, Calendar, Briefcase, LogIn, LogOut, Check, X } from "lucide-react"
+import { Search, MapPin, Clock, Calendar, LogIn, LogOut, Check, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
@@ -12,6 +12,7 @@ import {
     timeStatusConfig 
 } from "./timeGroupedSorting"
 import { JobRecord2 } from "@/lib/constant"
+import Link from "next/link"
 
 // Enhanced type
 type EnhancedJobRecord = JobRecord2 & {
@@ -47,6 +48,26 @@ const JobCard2: React.FC<JobCard2Props> = ({ record, onCheckIn, onCheckOut }) =>
     const checkinFormatted = formatDateTime(record.checkin)
     const checkoutFormatted = formatDateTime(record.checkout)
     const config = record.timeStatusConfig
+
+    const fetchData = async () => {
+        const DID = localStorage.getItem("DID");
+        console.log("DID from localStorage:", DID);
+
+        // const resBackend = await fetch("/api/external/fetchJobs/", {
+        //     method: "GET",
+        //     headers: { 
+        //         "Content-Type": "application/json",
+        //         "DID": DID ? DID : "-1",
+        //     },
+        // });
+        // if (!resBackend.ok) throw new Error(`Backend fetch jobs failed: ${resBackend.status}`);
+        // const data = await resBackend.json();
+        // console.log("Backend fetch jobs response:", data);
+    }
+
+    React.useEffect(() => {
+        fetchData();
+    }, []);
     
     return (
         <Card className={`${config.bgColor} ${config.borderColor} border-l-4 hover:bg-opacity-80 transition-all duration-200`}>
@@ -70,7 +91,9 @@ const JobCard2: React.FC<JobCard2Props> = ({ record, onCheckIn, onCheckOut }) =>
                 {/* Location */}
                 <div className="flex items-center gap-2">
                     <MapPin className="h-4 w-4 text-slate-400" />
-                    <span className="text-slate-300">{record.location}</span>
+                    <Link href={record.location_link} className="text-blue-400 underline hover:text-blue-300 capitalize " target="_blank" rel="noopener noreferrer">
+                        {record.location}
+                    </Link>
                 </div>
 
                 {/* Check-in/Check-out Times */}
